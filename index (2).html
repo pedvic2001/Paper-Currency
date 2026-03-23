@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The History of Paper Currency</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#D4A843;--gold2:#F0C96A}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'DM Sans',sans-serif}
+#deck{position:relative;width:100%;height:100vh}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;visibility:hidden;z-index:1}
+.slide.active{visibility:visible;z-index:10}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.08);transition:transform 9s ease;filter:brightness(0.42) saturate(0.75)}
+.slide.active .bg{transform:scale(1.0)}
+.overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.18) 60%,rgba(0,0,0,0.55) 100%)}
+@keyframes sInR{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes sOutL{from{transform:translateX(0);opacity:1}to{transform:translateX(-100%);opacity:0}}
+@keyframes sInL{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes sOutR{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}
+@keyframes zIn{from{transform:scale(1.07);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes zOut{from{transform:scale(1);opacity:1}to{transform:scale(0.93);opacity:0}}
+.entering-r{animation:sInR 0.72s cubic-bezier(.4,0,.2,1) forwards;visibility:visible!important;z-index:12!important}
+.leaving-l{animation:sOutL 0.72s cubic-bezier(.4,0,.2,1) forwards;visibility:visible!important;z-index:11!important}
+.entering-l{animation:sInL 0.72s cubic-bezier(.4,0,.2,1) forwards;visibility:visible!important;z-index:12!important}
+.leaving-r{animation:sOutR 0.72s cubic-bezier(.4,0,.2,1) forwards;visibility:visible!important;z-index:11!important}
+.entering-z{animation:zIn 0.8s ease forwards;visibility:visible!important;z-index:12!important}
+.leaving-z{animation:zOut 0.8s ease forwards;visibility:visible!important;z-index:11!important}
+.content{position:relative;z-index:5;max-width:1080px;width:100%;padding:0 56px}
+.eyebrow{font-size:0.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);font-weight:500;opacity:0;animation:fUp 0.6s ease 0.15s forwards;margin-bottom:12px}
+h1,h2{font-family:'Playfair Display',serif;color:#fff;line-height:1.07;opacity:0;animation:fUp 0.6s ease 0.3s forwards}
+h1{font-size:clamp(3rem,5.8vw,5.6rem);font-weight:900}
+h2{font-size:clamp(1.9rem,3.2vw,3rem);font-weight:700;margin-bottom:4px}
+.rule{width:72px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px 0;opacity:0;animation:fIn 0.5s ease 0.45s forwards}
+.subtitle{font-size:clamp(0.95rem,1.35vw,1.15rem);color:rgba(255,255,255,0.82);font-weight:300;line-height:1.78;max-width:540px;opacity:0;animation:fUp 0.6s ease 0.5s forwards}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
+.cols.w3{grid-template-columns:3fr 2fr}
+.cols.w2{grid-template-columns:2fr 1fr}
+.card{background:rgba(0,0,0,0.56);border:1px solid rgba(212,168,67,0.22);border-left:3px solid var(--gold);border-radius:4px;padding:16px 20px;backdrop-filter:blur(12px);opacity:0;animation:fUp 0.6s ease both}
+.card:nth-child(1){animation-delay:0.35s}.card:nth-child(2){animation-delay:0.5s}.card:nth-child(3){animation-delay:0.65s}
+.ct{font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--gold2);margin-bottom:8px;font-weight:700}
+.card p,.card li{font-size:clamp(0.8rem,0.95vw,0.92rem);color:rgba(255,255,255,0.82);line-height:1.75;font-weight:300}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.card ul li::before{content:'◆ ';color:var(--gold);font-size:0.58rem;vertical-align:middle}
+.card strong{color:#fff;font-weight:500}
+.gap{margin-top:14px}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(212,168,67,0.1);opacity:0;animation:sR 0.5s ease both}
+.tl:nth-child(1){animation-delay:0.28s}.tl:nth-child(2){animation-delay:0.42s}.tl:nth-child(3){animation-delay:0.56s}.tl:nth-child(4){animation-delay:0.7s}.tl:nth-child(5){animation-delay:0.84s}
+.ty{min-width:68px;font-size:0.75rem;color:var(--gold);font-weight:500;letter-spacing:0.5px;padding-top:3px}
+.td{width:8px;height:8px;min-width:8px;border:2px solid var(--gold);border-radius:50%;margin-top:5px;background:#000}
+.tt{font-size:clamp(0.78rem,0.92vw,0.88rem);color:rgba(255,255,255,0.8);line-height:1.65;font-weight:300}
+.tt strong{color:#fff;font-weight:500}
+.scripture{background:rgba(90,18,18,0.52);border:1px solid rgba(180,50,50,0.4);border-left:4px solid #b03030;border-radius:4px;padding:14px 18px;backdrop-filter:blur(12px);opacity:0;animation:fUp 0.6s ease 0.82s forwards}
+.scripture p{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(0.88rem,1.15vw,1.05rem);color:rgba(255,255,255,0.9);line-height:1.8}
+.scripture cite{display:block;margin-top:6px;font-size:0.76rem;font-style:normal;color:rgba(212,168,67,0.65);letter-spacing:2px}
+.gif-wrap{border:2px solid rgba(212,168,67,0.38);border-radius:6px;overflow:hidden;opacity:0;animation:fIn 0.8s ease 0.45s forwards;background:rgba(0,0,0,0.5);max-height:240px}
+.gif-wrap img{width:100%;height:100%;object-fit:cover;display:block;max-height:240px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{text-align:center;padding:12px 6px;background:rgba(0,0,0,0.52);border:1px solid rgba(212,168,67,0.18);border-radius:4px;backdrop-filter:blur(8px);opacity:0;animation:fUp 0.5s ease both}
+.stat:nth-child(1){animation-delay:0.55s}.stat:nth-child(2){animation-delay:0.7s}.stat:nth-child(3){animation-delay:0.85s}.stat:nth-child(4){animation-delay:1s}
+.sn{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold);display:block;font-weight:900}
+.sl{font-size:0.68rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.ref{background:rgba(0,0,0,0.6);border:1px solid rgba(212,168,67,0.2);border-left:3px solid var(--gold);border-radius:4px;padding:13px 17px;backdrop-filter:blur(10px);opacity:0;animation:fUp 0.6s ease both;margin-bottom:10px}
+.ref:nth-child(1){animation-delay:0.25s}.ref:nth-child(2){animation-delay:0.42s}.ref:nth-child(3){animation-delay:0.59s}.ref:nth-child(4){animation-delay:0.76s}
+.rt{font-size:0.68rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.ref p{font-size:0.8rem;color:rgba(255,255,255,0.75);line-height:1.65;font-weight:300}
+.ref em{color:rgba(255,255,255,0.9)}
+#nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:100;background:rgba(0,0,0,0.68);backdrop-filter:blur(18px);border:1px solid rgba(212,168,67,0.2);border-radius:40px;padding:9px 20px}
+.nb{background:none;border:none;color:var(--gold);cursor:pointer;font-size:0.9rem;padding:3px 8px;font-family:'DM Sans',sans-serif;transition:opacity 0.2s;letter-spacing:0.5px}
+.nb:hover{opacity:0.55}.nb:disabled{opacity:0.18;cursor:default}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(212,168,67,0.22);cursor:pointer;transition:all 0.3s}
+.dot.on{background:var(--gold);transform:scale(1.55)}
+#ctr{font-size:0.78rem;color:rgba(212,168,67,0.45);min-width:38px;text-align:center;font-family:'Playfair Display',serif;font-style:italic}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 0.55s ease;z-index:200;box-shadow:0 0 6px rgba(212,168,67,0.45)}
+#lbl{position:fixed;top:20px;right:30px;z-index:100;font-family:'Playfair Display',serif;font-style:italic;font-size:0.75rem;color:rgba(212,168,67,0.3)}
+.eyebrow-static{font-size:0.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);font-weight:500;margin-bottom:10px;opacity:0;animation:fIn 0.5s ease 0.28s forwards}
+@keyframes fUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fIn{from{opacity:0}to{opacity:1}}
+@keyframes sR{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:680px){.cols,.cols.w3,.cols.w2{grid-template-columns:1fr}.content{padding:0 20px}h1{font-size:2.5rem}h2{font-size:1.75rem}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="lbl">1 / 7</div>
+<div id="deck">
+
+<!-- SLIDE 0 — TITLE -->
+<div class="slide active" id="s0">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1621155346337-1d19476ba7d6?w=1800&q=80')"></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="eyebrow">BUS 670 · William Jessup University · Spring 2026</div>
+    <h1>The History of<br>Paper Currency</h1>
+    <div class="rule"></div>
+    <p class="subtitle">From Tang Dynasty China to the digital dollar — how humanity built an entire economy on trust, paper, and collective belief.</p>
+  </div>
+</div>
+
+<!-- SLIDE 1 — WHAT IS IT? -->
+<div class="slide" id="s1">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1800&q=80')"></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="eyebrow">Question 1</div>
+    <h2>What Is Paper Currency?</h2>
+    <div class="rule"></div>
+    <div class="cols w3">
+      <div>
+        <div class="card">
+          <div class="ct">Definition</div>
+          <p>Paper currency is a <strong>government-issued medium of exchange</strong> with no intrinsic physical value. Its worth comes entirely from collective trust and legal authority — called <em>fiat</em>. Unlike gold coins, a paper note represents a <strong>claim</strong>, not a commodity.</p>
+        </div>
+        <div class="card gap">
+          <div class="ct">The Four Functions of Money</div>
+          <ul>
+            <li><strong>Medium of exchange</strong> — accepted for goods &amp; services</li>
+            <li><strong>Store of value</strong> — holds purchasing power over time</li>
+            <li><strong>Unit of account</strong> — common measure of prices</li>
+            <li><strong>Standard of deferred payment</strong> — settles future debts</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="gif-wrap">
+          <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDd3aDJxZzFtbXh5azI0aTZ4azB4d3BrdGlhcTdudXAzN3lrb3IzZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26uf2JHNV0Tq3ugkE/giphy.gif" alt="money">
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="sn">9th c.</span><div class="sl">China invents it</div></div>
+          <div class="stat"><span class="sn">1600s</span><div class="sl">Europe adopts it</div></div>
+          <div class="stat"><span class="sn">1971</span><div class="sl">Pure fiat era</div></div>
+          <div class="stat"><span class="sn">170+</span><div class="sl">Currencies today</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 — HOW DOES IT WORK? -->
+<div class="slide" id="s2">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1524673360337-1cfc7852c1bd?w=1800&q=80')"></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="eyebrow">Question 2</div>
+    <h2>How Does It Work?</h2>
+    <div class="rule"></div>
+    <div class="cols">
+      <div>
+        <div class="eyebrow-static">Historical Timeline</div>
+        <div class="timeline">
+          <div class="tl"><span class="ty">618–907 AD</span><div class="td"></div><span class="tt"><strong>Tang Dynasty China</strong> — Merchants deposit heavy coins; receive "flying money" receipts to carry instead</span></div>
+          <div class="tl"><span class="ty">960–1279</span><div class="td"></div><span class="tt"><strong>Song Dynasty</strong> — First government-printed "Jiaozi," state-guaranteed redeemable for coin</span></div>
+          <div class="tl"><span class="ty">1690s</span><div class="td"></div><span class="tt"><strong>Europe &amp; America</strong> — Massachusetts issues paper bills; Bank of England (1694) issues reserve-backed notes</span></div>
+          <div class="tl"><span class="ty">1800s–1930</span><div class="td"></div><span class="tt"><strong>Gold Standard</strong> — Notes redeemable for gold; governments can only print as much as they hold</span></div>
+          <div class="tl"><span class="ty">1971</span><div class="td"></div><span class="tt"><strong>Nixon ends gold convertibility</strong> — All major currencies become pure fiat; value = government credibility alone</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="gif-wrap" style="margin-bottom:14px">
+          <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGhwbjZqdnZtZzBtcGw3OHN2aGFveXBsbHhuYnppNXpzMHM5MGx5eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/67ThRZlYBvibtdF9JH/giphy.gif" alt="printing">
+        </div>
+        <div class="card">
+          <div class="ct">Three Pillars of Fiat</div>
+          <ul>
+            <li><strong>Legal tender laws</strong> — Government mandates notes must be accepted for debts</li>
+            <li><strong>Central bank control</strong> — Supply managed to target inflation and growth</li>
+            <li><strong>Collective trust</strong> — The entire system rests on shared belief in the issuer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 — SOCIETAL IMPLICATIONS -->
+<div class="slide" id="s3">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1800&q=80')"></div>
+  <div class="overlay" style="background:linear-gradient(135deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.22) 60%,rgba(0,0,0,0.62) 100%)"></div>
+  <div class="content">
+    <div class="eyebrow">Question 3</div>
+    <h2>Societal Implications</h2>
+    <div class="rule"></div>
+    <div class="cols">
+      <div>
+        <div class="card">
+          <div class="ct">Democratization of Trade</div>
+          <p>Paper money freed ordinary people from heavy coinage. Trade expanded far beyond local markets, enabling <strong>social mobility</strong> and the rise of a merchant middle class. The poor could now participate in distant economies for the first time in human history.</p>
+        </div>
+        <div class="card gap">
+          <div class="ct">Government Power — A Double Edge</div>
+          <p>States gained the ability to <strong>fund wars and infrastructure</strong> without taxation alone. But overprinting destroys trust: Weimar Germany's hyperinflation (1923) and post-Civil War U.S. "greenbacks" show how abusing the printing press can devastate an entire society.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="ct">Cultural Transformations</div>
+          <ul>
+            <li><strong>Savings culture</strong> emerged as a meaningful concept</li>
+            <li><strong>National identity</strong> tied to currency (faces on bills)</li>
+            <li>Enabled <strong>long-distance remittances</strong> between families</li>
+            <li>Created entirely new social strata: <strong>bankers &amp; financiers</strong></li>
+          </ul>
+        </div>
+        <div class="scripture" style="margin-top:14px">
+          <p>"For the love of money is a root of all kinds of evil."</p>
+          <cite>— 1 Timothy 6:10 (NIV)</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4 — COMMERCIAL IMPLICATIONS -->
+<div class="slide" id="s4">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1800&q=80')"></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="eyebrow">Question 4</div>
+    <h2>Commercial Implications</h2>
+    <div class="rule"></div>
+    <div class="cols w3">
+      <div>
+        <div class="card">
+          <div class="ct">Global Trade Unleashed</div>
+          <p>Before paper money, international commerce was constrained by the weight and scarcity of metal coinage. Standardized notes and central bank reserve systems created the foundation for <strong>modern supply chains, letters of credit, and global capital markets</strong>.</p>
+        </div>
+        <div class="card gap">
+          <div class="ct">Birth of Modern Banking</div>
+          <p>The ability to <strong>lend money that didn't physically exist yet</strong> (fractional reserve banking) multiplied the commercial power of every economy that adopted paper money. One dollar of reserve became ten dollars of lending capacity.</p>
+        </div>
+        <div class="card gap">
+          <div class="ct">Key Commercial Milestones</div>
+          <ul>
+            <li>East India Company (1600) — first major corporation funded by paper instruments</li>
+            <li>Amsterdam Wisselbank (1609) — first modern central bank</li>
+            <li>Bretton Woods (1944) — <strong>USD becomes global reserve currency</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="gif-wrap">
+          <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGxtZWh5eGNzdGpyZjN0Y3J4ZzZmZ3F5eDVvcm1zdnR6ZHFpdWkxMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9IgG50Lg7rusRgqA/giphy.gif" alt="stock market">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5 — IMPLICATIONS TODAY -->
+<div class="slide" id="s5">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1800&q=80')"></div>
+  <div class="overlay" style="background:linear-gradient(135deg,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.18) 65%,rgba(0,0,0,0.58) 100%)"></div>
+  <div class="content">
+    <div class="eyebrow">Question 5</div>
+    <h2>Implications for Society Today</h2>
+    <div class="rule"></div>
+    <div class="cols">
+      <div>
+        <div class="card">
+          <div class="ct">The Cashless Disruption</div>
+          <p>Physical paper is in sharp decline. CBDCs (Central Bank Digital Currencies), crypto, and mobile wallets are reimagining money for the 21st century. <strong>China's digital yuan</strong> and the EU's digital euro represent the most significant re-architecting of currency since the printing press itself.</p>
+        </div>
+        <div class="card gap">
+          <div class="ct">Inequality &amp; Access</div>
+          <p><strong>1.4 billion adults remain unbanked</strong> globally (World Bank, 2023). The shift to digital currency risks deepening inequality unless governments design for inclusion. Paper money, for all its flaws, required only pockets — not a smartphone or internet connection.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="ct">Applying the Diffusion Curve</div>
+          <ul>
+            <li><strong>Crypto (Innovators, 2.5%)</strong> — Bitcoin challenges fiat as "digital gold"</li>
+            <li><strong>CBDCs (Early Majority)</strong> — Govts racing to digitize national currencies</li>
+            <li><strong>Cash (Laggards)</strong> — Still dominant in developing economies</li>
+          </ul>
+        </div>
+        <div class="gif-wrap" style="margin-top:14px">
+          <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExY25mcWE4NXVzazNkMzRkamhkMnF4MGdhYmwzdnZza2RpMW40d3RkNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/JtBZm3Getg3dqxK0zP/giphy.gif" alt="digital payments">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6 — REFERENCES -->
+<div class="slide" id="s6">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1800&q=80')"></div>
+  <div class="overlay" style="background:rgba(0,0,0,0.82)"></div>
+  <div class="content" style="max-width:840px">
+    <div class="eyebrow">Sources</div>
+    <h2>References</h2>
+    <div class="rule"></div>
+    <div class="ref">
+      <div class="rt">Academic · 1</div>
+      <p>Weatherford, J. (1997). <em>The History of Money: From Sandstone to Cyberspace.</em> Crown Publishers. Comprehensive account of how money evolved from barter to paper and digital systems across civilizations.</p>
+    </div>
+    <div class="ref">
+      <div class="rt">Academic · 2</div>
+      <p>Davies, G. (2002). <em>A History of Money: From Ancient Times to the Present Day</em> (3rd ed.). University of Wales Press. Widely cited scholarly treatment of monetary systems from commodity money through fiat currency.</p>
+    </div>
+    <div class="ref" style="border-left-color:#b03030">
+      <div class="rt" style="color:#e57373">Biblical · Primary</div>
+      <p>"For the love of money is a root of all kinds of evil. Some people, eager for money, have wandered from the faith and pierced themselves with many griefs." — <em>1 Timothy 6:10 (NIV)</em></p>
+    </div>
+    <div class="ref" style="border-left-color:#b03030">
+      <div class="rt" style="color:#e57373">Biblical · Supporting</div>
+      <p>"Dishonest scales are an abomination to the LORD, but accurate weights find favor with him." — <em>Proverbs 11:1 (NASB)</em> — Biblical precedent for monetary integrity and just economic systems.</p>
+    </div>
+    <div style="margin-top:20px;text-align:center;opacity:0;animation:fIn 0.8s ease 1s forwards">
+      <div style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold)">The History of Paper Currency</div>
+      <div style="font-size:0.76rem;color:rgba(255,255,255,0.3);margin-top:4px;letter-spacing:1px">BUS 670 · William Jessup University · Spring 2026</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- #deck -->
+
+<nav id="nav">
+  <button class="nb" id="prev" onclick="go(-1)" disabled>← Prev</button>
+  <div class="dots" id="dots"></div>
+  <span id="ctr">1 / 7</span>
+  <button class="nb" id="next" onclick="go(1)">Next →</button>
+</nav>
+
+<script>
+const slides=document.querySelectorAll('.slide'),N=slides.length;
+let cur=0,busy=false;
+const DE=document.getElementById('dots');
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>goTo(i);DE.appendChild(d);}
+
+const TRANS=[
+  ['entering-r','leaving-l'],
+  ['entering-l','leaving-r'],
+  ['entering-z','leaving-z'],
+  ['entering-r','leaving-l'],
+  ['entering-z','leaving-z'],
+  ['entering-l','leaving-r'],
+];
+
+function goTo(n){
+  if(busy||n===cur||n<0||n>=N)return;
+  busy=true;
+  const prev=slides[cur],next=slides[n];
+  const forward=n>cur;
+  const [eIn,eOut]=TRANS[Math.min(cur,N-2)];
+  const inClass=forward?eIn:(eIn==='entering-r'?'entering-l':eIn==='entering-l'?'entering-r':eIn);
+  const outClass=forward?eOut:(eOut==='leaving-l'?'leaving-r':eOut==='leaving-r'?'leaving-l':eOut);
+  prev.classList.add(outClass);
+  next.classList.add(inClass);
+  cur=n;
+  document.getElementById('ctr').textContent=`${cur+1} / ${N}`;
+  document.getElementById('lbl').textContent=`${cur+1} / ${N}`;
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').disabled=cur===N-1;
+  document.getElementById('prog').style.width=`${((cur+1)/N)*100}%`;
+  [...DE.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  // reset BG ken-burns on entering slide
+  const bg=next.querySelector('.bg');
+  if(bg){bg.style.transition='none';bg.style.transform='scale(1.08)';bg.offsetHeight;bg.style.transition='transform 9s ease';bg.style.transform='scale(1.0)';}
+  // restart content animations
+  next.querySelectorAll('.eyebrow,.eyebrow-static,h1,h2,.rule,.subtitle,.card,.tl,.stat,.scripture,.gif-wrap,.ref').forEach(el=>{
+    const orig=el.style.animation;
+    el.style.animation='none';el.offsetHeight;el.style.animation=orig||'';
+  });
+  setTimeout(()=>{
+    prev.classList.remove('active',outClass);
+    prev.style.visibility='hidden';
+    next.classList.remove(inClass);
+    next.classList.add('active');
+    busy=false;
+  },780);
+}
+
+function go(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(1);
+  else if(e.key==='ArrowLeft')go(-1);
+});
+let tx=0;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50)go(d>0?1:-1);});
+document.getElementById('prog').style.width=`${(1/N)*100}%`;
+</script>
+</body>
+</html>
